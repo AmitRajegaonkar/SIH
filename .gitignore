@@ -1,0 +1,37 @@
+# ----- Python -----
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ----- OS / Editor -----
+.DS_Store
+Thumbs.db
+*.log
+
+# ----- IDE -----
+.vscode/
+.idea/
+
+# ----- Model weights (large binaries, often exceed GitHub's 100MB limit) -----
+models/
+*.pb
+*.pt
+*.dat
+*.onnx
+*.weights
+*.h5
+
+# ----- Sensitive / runtime data (personal info, images, surveillance, uploads) -----
+data/
+
+# ----- Secrets / local config -----
+.env
+*.env
+config/secrets.yaml

@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="create-item-container">
+    <form action="{{ url_for('add_wanted_criminal') }}" method="post" enctype="multipart/form-data" id="createForm">
+        <div class="create-header">
+            <div class="header-left">
+                <a href="{{ url_for('criminal_dashboard') }}" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+                <div class="header-title">
+                    <span class="breadcrumb-small" style="color: #D32F2F;">🚨 WANTED CRIMINAL DETECTION</span>
+                    <h2>Add Wanted Criminal - Priority 1 Surveillance</h2>
+                </div>
+            </div>
+            <div class="header-right">
+                <button type="submit" class="btn-circle-check" style="background: #D32F2F;"><i class="fas fa-check"></i></button>
+            </div>
+        </div>
+
+        <!-- Priority Alert Banner -->
+        <div style="background: linear-gradient(135deg, #D32F2F, #B71C1C); color: white; padding: 15px 20px; border-radius: 8px; margin: 20px; display: flex; align-items: center; gap: 15px;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem;"></i>
+            <div>
+                <strong style="font-size: 1.1rem;">HIGHEST PRIORITY SURVEILLANCE</strong>
+                <p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 0.9rem;">
+                    This suspect will be automatically added to surveillance with Priority 1 (Critical). 
+                    System will immediately alert when detected.
+                </p>
+            </div>
+        </div>
+
+        <div class="form-content">
+            <div class="form-section">
+                <label class="section-label">Suspect Photo <span style="color: #D32F2F;">*</span></label>
+                <div class="file-upload-area" style="border-color: #D32F2F;">
+                    <input type="file" id="image" name="image" accept="image/*" required onchange="previewImage(this)">
+                    <div class="upload-placeholder" id="imagePreview">
+                        <div class="upload-icons">
+                            <i class="fas fa-camera" style="color: #D32F2F;"></i>
+                            <i class="far fa-folder"></i>
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <span>Upload Wanted Criminal Photo</span>
+                    </div>
+                </div>
+            </div>
+
+            {% for field_name, field_config in form_config.items() if field_config.enabled %}
+            <div class="form-section">
+                <label class="section-label">
+                    {{ field_config.label }}
+                    {% if field_config.required %}<span style="color: #D32F2F;">*</span>{% endif %}
+                </label>
+                
+                {% if field_config.type == 'select' %}
+                <div class="select-wrapper">
+                    <select name="{{ field_name }}" class="form-input" {% if field_config.required %}required{% endif %}>
+                        <option value="" disabled selected>Select {{ field_config.label }}</option>
+                        {% for option in field_config.options %}
+                        <option value="{{ option }}">{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                {% elif field_config.type == 'textarea' %}
+                <textarea name="{{ field_name }}" class="form-input" 
+                          placeholder="Enter {{ field_config.label }}" 
+                          rows="3" style="resize: vertical; min-height: 80px;"
+                          {% if field_config.required %}required{% endif %}></textarea>
+                {% else %}
+                <input type="{{ field_config.type }}" 
+                       name="{{ field_name }}" 
+                       class="form-input" 
+                       placeholder="Enter {{ field_config.label }}"
+                       {% if field_config.required %}required{% endif %}
+                       {% if field_config.type == 'number' %}min="1" max="120"{% endif %}>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <!-- Priority Display (Fixed at 1 for wanted criminals) -->
+            <div class="form-section">
+                <label class="section-label">Surveillance Priority</label>
+                <div style="display: flex; align-items: center; gap: 10px; padding: 12px 15px; background: #FFEBEE; border-radius: 8px; border: 2px solid #D32F2F;">
+                    <span style="background: #D32F2F; color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">
+                        🔴 Priority 1 - CRITICAL
+                    </span>
+                    <span style="color: #666; font-size: 0.85rem;">Auto-assigned for wanted criminals</span>
+                </div>
+                <input type="hidden" name="priority" value="1">
+            </div>
+
+            <div class="form-section">
+                <label class="section-label">Face Embeddings</label>
+                <div class="embeddings-box">
+                    <span class="line-number">1</span>
+                    <span class="placeholder-text">Embeddings will be generated automatically...</span>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+function previewImage(input) {
+    var preview = document.getElementById('imagePreview');
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            preview.style.backgroundImage = 'url(' + e.target.result + ')';
+            preview.innerHTML = ''; 
+            preview.classList.add('has-image');
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+{% endblock %}
